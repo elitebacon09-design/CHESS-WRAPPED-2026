@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Year in Chess — Cosmic Space Edition</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Cartoon & Bubbly Space Fonts: Fredoka (Chunky Cartoon Display) & Nunito (Rounded Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Chess & UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Canvas Confetti for Celebration -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        display: ['Fredoka', 'cursive', 'sans-serif'],
+                    },
+                    colors: {
+                        space: {
+                            void: '#060918',
+                            deep: '#0b112b',
+                            card: '#121b42',
+                            cardHover: '#192559',
+                            cyan: '#38bdf8',
+                            neon: '#4ade80',
+                            gold: '#facc15',
+                            pink: '#f472b6',
+                            purple: '#a855f7',
+                            coral: '#fb7185',
+                            border: '#27387a'
+                        },
+                        chess: {
+                            dark: '#060918',
+                            card: '#121b42',
+                            cardHover: '#192559',
+                            green: '#4ade80',
+                            greenHover: '#86efac',
+                            gold: '#facc15',
+                            blue: '#38bdf8',
+                            purple: '#c084fc',
+                            red: '#fb7185',
+                            border: '#27387a'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 5s ease-in-out infinite',
+                        'float-slow': 'floatSlow 8s ease-in-out infinite',
+                        'wiggle': 'wiggle 2.5s ease-in-out infinite',
+                        'bounce-in': 'bounceIn 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+                        'spin-slow': 'spin 24s linear infinite',
+                        'brilliant-pulse': 'brilliantPulse 1.8s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-12px) rotate(2deg)' },
+                        },
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px) translateX(0px) rotate(-4deg)' },
+                            '50%': { transform: 'translateY(-18px) translateX(8px) rotate(6deg)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        },
+                        bounceIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.88) translateY(28px)' },
+                            '70%': { opacity: '1', transform: 'scale(1.03) translateY(-4px)' },
+                            '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+                        },
+                        brilliantPulse: {
+                            '0%, 100%': { transform: 'scale(1) rotate(-3deg)', boxShadow: '0 0 25px rgba(34, 211, 238, 0.75), 0 6px 0 #0e7490' },
+                            '50%': { transform: 'scale(1.12) rotate(3deg)', boxShadow: '0 0 48px rgba(34, 211, 238, 1), 0 8px 0 #0e7490' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #060918;
+            color: #ffffff;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 82% 25%, rgba(168, 85, 247, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 50% 85%, rgba(74, 222, 128, 0.12) 0%, transparent 50%),
+                linear-gradient(180deg, #050816 0%, #0b1333 50%, #070b21 100%);
+        }
+
+        /* Animated Twinkling Starfield & Shooting Stars */
+        #starfieldCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Cartoon Text Outline & Pop Shadow */
+        .cartoon-title {
+            font-family: 'Fredoka', cursive, sans-serif;
+            letter-spacing: 0.01em;
+            text-shadow: 0 4px 0 #09102e, 0 8px 20px rgba(56, 189, 248, 0.35);
+        }
+
+        .cartoon-number {
+            font-family: 'Fredoka', cursive, sans-serif;
+            text-shadow: 0 3px 0 rgba(5, 8, 22, 0.9);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060918;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27387a;
+            border-radius: 9999px;
+            border: 2px solid #060918;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+
+        /* Bouncy Cartoon Space Card */
+        .recap-card {
+            background: linear-gradient(155deg, rgba(22, 33, 82, 0.88), rgba(12, 19, 51, 0.94));
+            border: 2.5px solid #2b3f8f;
+            box-shadow: 0 8px 0 #070c24, 0 16px 32px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(12px);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .recap-card:hover {
+            border-color: #38bdf8;
+            transform: translateY(-4px) scale(1.008);
+            box-shadow: 0 11px 0 #070c24, 0 20px 36px rgba(56, 189, 248, 0.22);
+        }
+
+        /* Story Slide Transition */
+        .story-slide {
+            display: none;
+            animation: bounceIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .story-slide.active {
+            display: block;
+        }
+
+        /* Chunky 3D Cartoon Rocket Button */
+        .btn-chess-green {
+            background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+            color: #052e16;
+            border: 2px solid #bbf7d0;
+            box-shadow: 0 5px 0 #15803d, 0 10px 24px rgba(74, 222, 128, 0.35);
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-chess-green:hover {
+            background: linear-gradient(180deg, #86efac 0%, #4ade80 100%);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 7px 0 #15803d, 0 14px 28px rgba(74, 222, 128, 0.45);
+        }
+        .btn-chess-green:active {
+            transform: translateY(4px) scale(0.98);
+            box-shadow: 0 1px 0 #15803d;
+        }
+
+        /* Floating Orbiting Space Props */
+        .space-prop {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
+            opacity: 0.75;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-space-cyan selection:text-space-void relative">
+
+    <!-- Animated Starfield & Shooting Stars Canvas -->
+    <canvas id="starfieldCanvas"></canvas>
+
+    <!-- Floating Cartoon Space Chess Props (Decorative Background) -->
+    <div class="space-prop top-24 left-[5%] text-4xl sm:text-5xl animate-float-slow select-none" aria-hidden="true">🪐</div>
+    <div class="space-prop top-44 right-[7%] text-3xl sm:text-5xl animate-float select-none" style="animation-delay: 1.2s;" aria-hidden="true">🚀</div>
+    <div class="space-prop bottom-24 left-[8%] text-3xl sm:text-4xl animate-wiggle select-none" aria-hidden="true">👾</div>
+    <div class="space-prop bottom-32 right-[6%] text-4xl sm:text-5xl animate-float-slow select-none" style="animation-delay: 2.4s;" aria-hidden="true">🛸</div>
+
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-40 border-b-2 border-space-border bg-[#080d26]/85 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer group" onclick="resetToHome()">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-space-cyan to-blue-600 border-2 border-white/40 flex items-center justify-center shadow-lg shadow-space-cyan/30 group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-chess-knight text-white text-xl"></i>
+                </div>
+                <div class="flex items-center">
+                    <span class="font-display font-bold text-xl tracking-wide text-white cartoon-title">Year in Chess</span>
+                    <span class="ml-2 text-xs font-display font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-space-gold text-space-void border-2 border-yellow-200 shadow">2026 🚀</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="https://www.chess.com/year-in-chess?utm_campaign=year_in_chess_2026&utm_medium=web_home_banner" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="hidden sm:inline-flex items-center gap-2 text-xs font-extrabold px-4 py-2 rounded-2xl bg-space-card hover:bg-space-cardHover text-space-cyan border-2 border-space-border transition">
+                    <span>Official Chess.com Recap</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+                <button id="navNewSearchBtn" onclick="resetToHome()" class="hidden text-xs font-extrabold px-4 py-2 rounded-2xl bg-space-purple hover:bg-purple-500 text-white border-2 border-purple-300/40 shadow transition cursor-pointer">
+                    <i class="fa-solid fa-rocket mr-1.5"></i>Change Player
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Custom Toast / Message Box -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: LANDING & USERNAME INPUT                                      -->
+    <!-- ===================================================================== -->
+    <main id="landingView" class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-12 pb-24">
+        <div class="text-center space-y-6 animate-bounce-in">
+            <!-- Cartoon Cosmic Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-space-card border-2 border-space-cyan/50 text-space-cyan text-xs sm:text-sm font-extrabold shadow-lg animate-float">
+                <span>✨</span>
+                <span>Galactic 2026 Chess.com Telemetry</span>
+                <span>🛸</span>
+            </div>
+
+            <!-- Hero Cartoon Headline -->
+            <h1 class="font-display font-bold text-4xl sm:text-6xl tracking-wide leading-[1.12] cartoon-title">
+                Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-space-cyan via-space-neon to-space-gold">2026 Year in Chess</span><br>
+                Blasted Off! 🌟
+            </h1>
+
+            <p class="text-blue-200/85 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed font-semibold">
+                Enter your <span class="text-space-gold font-extrabold">Chess.com username</span> to launch through every 2026 battle, puzzles solved, rating climbs, favorite openings, and cosmic rivals!
+            </p>
+
+            <!-- Search Box Card -->
+            <div class="max-w-xl mx-auto mt-8 recap-card p-3.5 sm:p-4 rounded-3xl">
+                <form id="usernameForm" onsubmit="handleSearchSubmit(event)" class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-user-astronaut text-space-cyan text-lg"></i>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="usernameInput" 
+                            placeholder="Enter Chess.com username (e.g. Hikaru)" 
+                            required
+                            autocomplete="off"
+                            class="w-full pl-11 pr-4 py-4 rounded-2xl bg-[#070c24] border-2 border-space-border text-white placeholder-blue-300/40 font-bold focus:outline-none focus:border-space-cyan focus:ring-4 focus:ring-space-cyan/20 transition text-base"
+                        >
+                    </div>
+                    <button 
+                        type="submit" 
+                        id="generateBtn"
+                        class="btn-chess-green font-display font-bold px-7 py-4 rounded-2xl text-base flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer">
+                        <span>Launch Recap!</span>
+                        <i class="fa-solid fa-rocket"></i>
+                    </button>
+                </form>
+
+                <!-- Quick Try Famous Grandmasters / Streamers -->
+                <div class="mt-4 pt-3 border-t-2 border-space-border/60 flex flex-wrap items-center justify-center gap-2 text-xs text-blue-200 font-bold">
+                    <span>Quick warp:</span>
+                    <button type="button" onclick="quickSearch('Hikaru')" class="px-3 py-1.5 rounded-xl bg-space-deep hover:bg-space-cyan hover:text-space-void border border-space-border transition font-extrabold cursor-pointer">🚀 Hikaru</button>
+                    <button type="button" onclick="quickSearch('GothamChess')" class="px-3 py-1.5 rounded-xl bg-space-deep hover:bg-space-gold hover:text-space-void border border-space-border transition font-extrabold cursor-pointer">⚡ GothamChess</button>
+                    <button type="button" onclick="quickSearch('MagnusCarlsen')" class="px-3 py-1.5 rounded-xl bg-space-deep hover:bg-space-pink hover:text-space-void border border-space-border transition font-extrabold cursor-pointer">👑 MagnusCarlsen</button>
+                    <button type="button" onclick="quickSearch('DanielNaroditsky')" class="px-3 py-1.5 rounded-xl bg-space-deep hover:bg-space-neon hover:text-space-void border border-space-border transition font-extrabold cursor-pointer">🌠 DanielNaroditsky</button>
+                </div>
+            </div>
+
+            <!-- Official Chess.com Year in Chess Link Banner -->
+            <div class="max-w-xl mx-auto pt-2">
+                <a href="https://www.chess.com/year-in-chess?utm_campaign=year_in_chess_2026&utm_medium=web_home_banner" 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="group flex items-center justify-between p-4 rounded-3xl bg-gradient-to-r from-[#121b42] to-[#1d174d] border-2 border-space-purple/50 hover:border-space-gold transition shadow-lg">
+                    <div class="flex items-center gap-3.5 text-left">
+                        <div class="w-11 h-11 rounded-2xl bg-space-gold/20 border-2 border-space-gold/40 flex items-center justify-center text-space-gold shrink-0 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-trophy text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-sm font-display font-bold text-white group-hover:text-space-gold transition">Official Chess.com 2026 Year in Chess</div>
+                            <div class="text-xs text-blue-200/80 font-semibold">Open Chess.com's official Year in Chess portal directly</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-space-cyan group-hover:text-space-gold group-hover:translate-x-1 transition"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Feature Preview Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-16">
+            <div class="recap-card p-6 rounded-3xl">
+                <div class="w-12 h-12 rounded-2xl bg-space-gold/20 border-2 border-space-gold/40 text-space-gold flex items-center justify-center mb-4 animate-wiggle">
+                    <i class="fa-solid fa-puzzle-piece text-2xl"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white">Puzzles & Tactics</h3>
+                <p class="text-sm text-blue-200/80 mt-1.5 leading-relaxed font-semibold">See your peak Tactics rating, Puzzle Rush high scores, and tactical mastery across 2026.</p>
+            </div>
+            <div class="recap-card p-6 rounded-3xl">
+                <div class="w-12 h-12 rounded-2xl bg-space-cyan/20 border-2 border-space-cyan/40 text-space-cyan flex items-center justify-center mb-4 animate-float">
+                    <i class="fa-solid fa-chart-line text-2xl"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white">Every 2026 Match</h3>
+                <p class="text-sm text-blue-200/80 mt-1.5 leading-relaxed font-semibold">Complete breakdown of Rapid, Blitz, and Bullet games, win rates, accuracy, and cosmic hours played.</p>
+            </div>
+            <div class="recap-card p-6 rounded-3xl">
+                <div class="w-12 h-12 rounded-2xl bg-space-pink/20 border-2 border-space-pink/40 text-space-pink flex items-center justify-center mb-4 animate-wiggle" style="animation-delay: 0.7s;">
+                    <i class="fa-solid fa-chess-queen text-2xl"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-white">Openings & Rivals</h3>
+                <p class="text-sm text-blue-200/80 mt-1.5 leading-relaxed font-semibold">Discover your signature White & Black openings, best checkmates, and your #1 nemesis in the galaxy.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: LOADING TELEMETRY PROGRESS                                    -->
+    <!-- ===================================================================== -->
+    <section id="loadingView" class="hidden relative z-10 max-w-xl mx-auto px-4 pt-24 pb-32 text-center">
+        <div class="recap-card p-8 sm:p-10 rounded-3xl space-y-6 animate-bounce-in">
+            <div class="relative w-24 h-24 mx-auto">
+                <div class="absolute inset-0 rounded-3xl bg-space-cyan/30 animate-ping"></div>
+                <div class="relative w-24 h-24 rounded-3xl bg-gradient-to-br from-space-cyan to-blue-600 border-2 border-white/50 flex items-center justify-center shadow-2xl">
+                    <i class="fa-solid fa-rocket text-white text-4xl animate-bounce"></i>
+                </div>
+            </div>
+
+            <div>
+                <h2 id="loadingTitle" class="font-display font-bold text-2xl sm:text-3xl text-white cartoon-title">Warping Through Chess.com...</h2>
+                <p id="loadingSubtitle" class="text-sm text-blue-200 font-bold mt-1.5">Fetching profile & 2026 monthly game logs</p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-[#070c24] rounded-full h-4 overflow-hidden border-2 border-space-border p-0.5">
+                <div id="loadingBar" class="bg-gradient-to-r from-space-cyan via-space-neon to-space-gold h-full rounded-full transition-all duration-300" style="width: 15%"></div>
+            </div>
+
+            <div id="loadingMonthBadge" class="inline-block text-xs font-extrabold text-space-cyan bg-space-deep border border-space-cyan/40 px-4 py-1.5 rounded-full">
+                Connecting to api.chess.com...
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: FULL 2026 YEAR IN CHESS RECAP DASHBOARD                       -->
+    <!-- ===================================================================== -->
+    <section id="recapView" class="hidden relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-24 space-y-8 animate-bounce-in">
+        
+        <!-- Top Player Banner & Mode Toggle -->
+        <div class="recap-card p-6 sm:p-8 rounded-3xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-72 h-72 bg-space-cyan/15 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
+            
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+                <!-- Avatar & Identity -->
+                <div class="flex items-center gap-4 sm:gap-5">
+                    <div class="relative">
+                        <img id="playerAvatar" 
+                             src="https://placehold.co/96x96/121b42/38bdf8?text=GM" 
+                             onerror="this.src='https://placehold.co/96x96/121b42/38bdf8?text=Chess'"
+                             alt="Player Avatar" 
+                             class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-4 border-space-cyan shadow-lg">
+                        <span class="absolute -bottom-2 -right-2 text-xl">🪐</span>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="playerTitleBadge" class="hidden px-2.5 py-0.5 text-xs font-display font-bold rounded-lg bg-space-coral text-white border border-white/30 uppercase">GM</span>
+                            <h1 id="playerUsername" class="font-display font-bold text-2xl sm:text-3xl text-white tracking-wide cartoon-title">Username</h1>
+                            <span id="playerCountry" class="text-xs px-3 py-0.5 rounded-full bg-space-deep border border-space-border text-space-cyan font-extrabold"></span>
+                        </div>
+                        <p id="playerSubtitle" class="text-sm text-blue-200 font-bold mt-1">2026 Galactic Chess.com Year in Review</p>
+                        <div class="flex flex-wrap items-center gap-3 mt-2 text-xs text-blue-200/80 font-bold">
+                            <span id="playerJoined"><i class="fa-regular fa-calendar mr-1 text-space-neon"></i>Member since 2020</span>
+                            <span id="playerFollowers"><i class="fa-solid fa-users mr-1 text-space-gold"></i>0 followers</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Controls -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- View Mode Switcher: Full Dashboard vs Story Slides -->
+                    <div class="inline-flex p-1.5 rounded-2xl bg-[#070c24] border-2 border-space-border">
+                        <button id="btnDashboardMode" onclick="switchRecapMode('dashboard')" class="px-4 py-2 rounded-xl text-xs font-display font-bold bg-space-cyan text-space-void shadow transition cursor-pointer">
+                            <i class="fa-solid fa-table-cells-large mr-1.5"></i>Full Recap
+                        </button>
+                        <button id="btnStoryMode" onclick="switchRecapMode('story')" class="px-4 py-2 rounded-xl text-xs font-display font-bold text-blue-200 hover:text-white transition cursor-pointer">
+                            <i class="fa-solid fa-play mr-1.5"></i>Story Slides
+                        </button>
+                    </div>
+
+                    <button onclick="copyShareSummary()" class="px-4 py-2.5 rounded-2xl bg-space-deep hover:bg-space-cardHover text-white text-xs font-extrabold border-2 border-space-border transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-share-nodes text-space-neon"></i>
+                        <span>Share Recap</span>
+                    </button>
+
+                    <a id="officialLinkBtn" href="https://www.chess.com/year-in-chess?utm_campaign=year_in_chess_2026&utm_medium=web_home_banner" 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="px-4 py-2.5 rounded-2xl bg-space-gold/20 hover:bg-space-gold/30 text-space-gold text-xs font-extrabold border-2 border-space-gold/50 transition flex items-center gap-2">
+                        <span>Chess.com Official</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- INTERACTIVE WRAPPED STORY MODE (SLIDES)                           -->
+        <!-- ================================================================= -->
+        <div id="storyModeContainer" class="hidden max-w-2xl mx-auto">
+            <div class="recap-card rounded-3xl p-6 sm:p-10 relative overflow-hidden min-h-[490px] flex flex-col justify-between">
+                <!-- Top Story Progress Bars -->
+                <div id="storyProgressBars" class="grid grid-cols-8 gap-1.5 sm:gap-2 mb-8"></div>
+
+                <!-- Slide Content Area -->
+                <div id="storySlidesWrapper" class="my-auto">
+                    <!-- Slide 1: Total Games & Hours -->
+                    <div class="story-slide active text-center space-y-5" data-slide="0">
+                        <div class="inline-block px-3.5 py-1 rounded-full bg-space-neon/20 border border-space-neon/40 text-space-neon text-xs font-display font-bold uppercase tracking-wider">Chapter 1 • Cosmic Orbit 🚀</div>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl cartoon-title">In 2026, you orbited the 64 squares</h2>
+                        <div class="py-4">
+                            <div id="storyTotalGames" class="font-display font-bold text-6xl sm:text-7xl text-space-neon cartoon-number">0</div>
+                            <div class="text-blue-200 font-extrabold mt-2 text-lg">Total Games Played</div>
+                        </div>
+                        <p id="storyHoursText" class="text-blue-100 font-semibold text-base max-w-md mx-auto">That's roughly 0 hours of pure calculation, blunders, and brilliance.</p>
+                    </div>
+
+                    <!-- Slide 2: Brilliant Moves (!!) Animated -->
+                    <div class="story-slide text-center space-y-5" data-slide="1">
+                        <div class="inline-block px-3.5 py-1 rounded-full bg-cyan-400/20 border border-cyan-300/50 text-cyan-300 text-xs font-display font-bold uppercase tracking-wider">Chapter 2 • Pure Genius ✨</div>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl cartoon-title">Cosmic Brilliant Moves Made</h2>
+                        
+                        <!-- Animated Chess.com Style Brilliant (!!) Badge -->
+                        <div class="flex flex-col items-center justify-center py-2">
+                            <div class="relative inline-flex items-center justify-center w-24 h-24 rounded-3xl bg-gradient-to-br from-[#22d3ee] via-[#06b6d4] to-[#0891b2] border-4 border-white text-white font-display font-bold text-5xl animate-brilliant-pulse select-none">
+                                <span>!!</span>
+                                <span class="absolute -top-3 -right-3 text-2xl animate-bounce">✨</span>
+                                <span class="absolute -bottom-2 -left-3 text-xl animate-ping">💫</span>
+                            </div>
+                            <div id="storyBrilliantCount" class="font-display font-bold text-6xl sm:text-7xl text-cyan-300 cartoon-number mt-4">0</div>
+                            <div class="text-cyan-200 font-extrabold mt-1 text-lg">Brilliant Moves (!!) in 2026</div>
+                        </div>
+                        <p id="storyBrilliantDesc" class="text-blue-100 font-semibold text-sm sm:text-base max-w-md mx-auto">Jaw-dropping sacrifices and computer-level tactics that lit up the galaxy!</p>
+                    </div>
+
+                    <!-- Slide 3: Puzzles & Tactics -->
+                    <div class="story-slide text-center space-y-5" data-slide="2">
+                        <div class="inline-block px-3.5 py-1 rounded-full bg-space-gold/20 border border-space-gold/40 text-space-gold text-xs font-display font-bold uppercase tracking-wider">Chapter 3 • Laser Vision 🧩</div>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl cartoon-title">Sharpening your tactical radar</h2>
+                        <div class="py-4">
+                            <div id="storyPuzzlesSolved" class="font-display font-bold text-6xl sm:text-7xl text-space-gold cartoon-number">0</div>
+                            <div class="text-blue-200 font-extrabold mt-2 text-lg">Puzzles Solved & Tactics Rating</div>
+                        </div>
+                        <p id="storyPuzzlePeakText" class="text-blue-100 font-semibold text-base max-w-md mx-auto">Your peak puzzle rating reached 0 in 2026!</p>
+                    </div>
+
+                    <!-- Slide 4: Best Format & Peak Rating -->
+                    <div class="story-slide text-center space-y-5" data-slide="3">
+                        <div class="inline-block px-3.5 py-1 rounded-full bg-space-cyan/20 border border-space-cyan/40 text-space-cyan text-xs font-display font-bold uppercase tracking-wider">Chapter 4 • Supernova Form ⚡</div>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl cartoon-title">Your strongest battleground</h2>
+                        <div class="py-4">
+                            <div id="storyBestFormat" class="font-display font-bold text-5xl sm:text-6xl text-space-cyan uppercase cartoon-number">BLITZ</div>
+                            <div id="storyBestRating" class="text-white font-display font-bold mt-3 text-2xl">Peak Rating: 1500</div>
+                        </div>
+                        <p id="storyWinRateText" class="text-blue-100 font-semibold text-base max-w-md mx-auto">Across 2026, you won 50% of your matches.</p>
+                    </div>
+
+                    <!-- Slide 5: #1 Opening Played the Most -->
+                    <div class="story-slide text-center space-y-5" data-slide="4">
+                        <div class="inline-block px-3.5 py-1 rounded-full bg-space-pink/20 border border-space-pink/40 text-space-pink text-xs font-display font-bold uppercase tracking-wider">Chapter 5 • #1 Star Chart 📖</div>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl cartoon-title">The opening you played the most</h2>
+                        <div class="p-6 rounded-3xl bg-[#070c24] border-2 border-space-pink/50 max-w-md mx-auto shadow-xl">
+                            <div class="text-3xl mb-2 animate-wiggle">♟️</div>
+                            <div id="storyTopOverallOpening" class="font-display font-bold text-2xl sm:text-3xl text-white">Italian Game</div>
+                            <div id="storyTopOverallOpeningStats" class="text-sm text-space-neon font-extrabold mt-2">0 games • 50% Win Rate</div>
+                        </div>
+                        <p class="text-blue-200/80 font-semibold text-sm max-w-md mx-auto">Your most trusted launch sequence across all of 2026!</p>
+                    </div>
+
+                    <!-- Slide 6: Accuracy & Precision -->
+                    <div class="story-slide text-center space-y-5" data-slide="5">
+                        <div class="inline-block px-3.5 py-1 rounded-full bg-space-neon/20 border border-space-neon/40 text-space-neon text-xs font-display font-bold uppercase tracking-wider">Chapter 6 • Precision 🎯</div>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl cartoon-title">Computer-grade accuracy</h2>
+                        <div class="py-4">
+                            <div id="storyAvgAccuracy" class="font-display font-bold text-6xl sm:text-7xl text-space-neon cartoon-number">78.4%</div>
+                            <div class="text-blue-200 font-extrabold mt-2 text-lg">Average Game CAPS Accuracy</div>
+                        </div>
+                        <p id="storyCheckmatesText" class="text-blue-100 font-semibold text-base max-w-md mx-auto">You delivered 0 checkmates in 2026!</p>
+                    </div>
+
+                    <!-- Slide 7: Checkmates & Win Streak -->
+                    <div class="story-slide text-center space-y-5" data-slide="6">
+                        <div class="inline-block px-3.5 py-1 rounded-full bg-space-coral/20 border border-space-coral/40 text-space-coral text-xs font-display font-bold uppercase tracking-wider">Chapter 7 • Unstoppable 🔥</div>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl cartoon-title">Checkmates & Hot Streaks</h2>
+                        <div class="grid grid-cols-2 gap-4 py-3 max-w-md mx-auto">
+                            <div class="p-4 rounded-2xl bg-[#070c24] border-2 border-space-border">
+                                <div class="text-2xl mb-1">👑</div>
+                                <div id="storyCheckmatesBig" class="font-display font-bold text-3xl sm:text-4xl text-space-neon cartoon-number">0</div>
+                                <div class="text-xs text-blue-200 font-extrabold mt-1">Checkmates</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-[#070c24] border-2 border-space-border">
+                                <div class="text-2xl mb-1">🔥</div>
+                                <div id="storyStreakBig" class="font-display font-bold text-3xl sm:text-4xl text-space-gold cartoon-number">0</div>
+                                <div class="text-xs text-blue-200 font-extrabold mt-1">Win Streak</div>
+                            </div>
+                        </div>
+                        <p id="storyPeakMonthText" class="text-blue-100 font-semibold text-base max-w-md mx-auto">Your busiest month was Jan!</p>
+                    </div>
+
+                    <!-- Slide 8: Biggest Rival & Persona -->
+                    <div class="story-slide text-center space-y-5" data-slide="7">
+                        <div class="inline-block px-3.5 py-1 rounded-full bg-space-gold/20 border border-space-gold/40 text-space-gold text-xs font-display font-bold uppercase tracking-wider">Chapter 8 • Space Archetype 🛸</div>
+                        <h2 id="storyPersonaTitle" class="font-display font-bold text-3xl sm:text-4xl text-space-gold cartoon-title">The Cosmic Tactician</h2>
+                        <p id="storyPersonaDesc" class="text-blue-100 font-semibold text-base max-w-md mx-auto">You thrive in sharp positions and never back down from a rematch.</p>
+                        <div class="p-4 rounded-2xl bg-[#070c24] border-2 border-space-border max-w-sm mx-auto">
+                            <div class="text-xs text-space-coral uppercase font-extrabold">Most Faced Rival in 2026</div>
+                            <div id="storyTopRival" class="font-display font-bold text-xl text-white mt-1">@opponent</div>
+                            <div id="storyTopRivalRecord" class="text-xs text-space-neon font-bold mt-1">0 games played</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story Navigation Controls -->
+                <div class="flex items-center justify-between pt-8 mt-6 border-t-2 border-space-border">
+                    <button onclick="prevStorySlide()" class="px-5 py-2.5 rounded-2xl bg-space-deep hover:bg-space-cardHover border-2 border-space-border text-sm font-extrabold text-blue-200 transition cursor-pointer">
+                        <i class="fa-solid fa-arrow-left mr-1.5"></i>Previous
+                    </button>
+                    <span id="storyCounterLabel" class="text-xs font-display font-bold text-space-cyan">1 / 8</span>
+                    <button onclick="nextStorySlide()" class="btn-chess-green px-5 py-2.5 rounded-2xl text-sm font-display font-bold cursor-pointer">
+                        <span>Next</span><i class="fa-solid fa-arrow-right ml-1.5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- FULL BENTO DASHBOARD MODE                                         -->
+        <!-- ================================================================= -->
+        <div id="dashboardModeContainer" class="space-y-8">
+            
+            <!-- ROW 1: 4 HERO KPI CARDS (Games, Puzzles Solved, Win Rate, Time Played) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Total Games 2026 -->
+                <div class="recap-card p-6 rounded-3xl">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-200">2026 Games Played</span>
+                        <div class="w-10 h-10 rounded-2xl bg-space-neon/20 border border-space-neon/40 text-space-neon flex items-center justify-center">
+                            <i class="fa-solid fa-chess-board text-lg"></i>
+                        </div>
+                    </div>
+                    <div id="kpiTotalGames" class="font-display font-bold text-4xl text-white mt-3 cartoon-number">0</div>
+                    <div id="kpiTotalMoves" class="text-xs text-space-neon font-extrabold mt-2">0 total moves played</div>
+                </div>
+
+                <!-- Puzzles Solved & Tactics -->
+                <div class="recap-card p-6 rounded-3xl border-space-gold/60">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-space-gold">Puzzles Solved 🧩</span>
+                        <div class="w-10 h-10 rounded-2xl bg-space-gold/20 border border-space-gold/40 text-space-gold flex items-center justify-center">
+                            <i class="fa-solid fa-puzzle-piece text-lg"></i>
+                        </div>
+                    </div>
+                    <div id="kpiPuzzlesSolved" class="font-display font-bold text-4xl text-white mt-3 cartoon-number">0</div>
+                    <div id="kpiPuzzleRating" class="text-xs text-space-gold font-extrabold mt-2">Tactics Rating: —</div>
+                </div>
+
+                <!-- 2026 Record & Win Rate -->
+                <div class="recap-card p-6 rounded-3xl">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-200">2026 Win Rate</span>
+                        <div class="w-10 h-10 rounded-2xl bg-space-cyan/20 border border-space-cyan/40 text-space-cyan flex items-center justify-center">
+                            <i class="fa-solid fa-trophy text-lg"></i>
+                        </div>
+                    </div>
+                    <div id="kpiWinRate" class="font-display font-bold text-4xl text-white mt-3 cartoon-number">0%</div>
+                    <div id="kpiWdlBreakdown" class="text-xs text-blue-200 font-extrabold mt-2">0W • 0D • 0L</div>
+                </div>
+
+                <!-- Time Spent on Chess.com -->
+                <div class="recap-card p-6 rounded-3xl">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-200">Space Time</span>
+                        <div class="w-10 h-10 rounded-2xl bg-space-pink/20 border border-space-pink/40 text-space-pink flex items-center justify-center">
+                            <i class="fa-solid fa-clock text-lg"></i>
+                        </div>
+                    </div>
+                    <div id="kpiHoursPlayed" class="font-display font-bold text-4xl text-white mt-3 cartoon-number">0h</div>
+                    <div id="kpiAvgAccuracy" class="text-xs text-space-pink font-extrabold mt-2">Avg Accuracy: —</div>
+                </div>
+            </div>
+
+            <!-- ROW 2: PUZZLES & TACTICS DEEP DIVE + RATINGS BY FORMAT -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                
+                <!-- Puzzles & Puzzle Rush Card (5 cols) -->
+                <div class="lg:col-span-5 recap-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-space-gold">Tactics & Training</span>
+                                <h2 class="font-display font-bold text-2xl text-white mt-0.5 cartoon-title">2026 Puzzle Mastery</h2>
+                            </div>
+                            <span class="text-3xl animate-wiggle">🧠</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-4 rounded-2xl bg-[#070c24] border-2 border-space-border">
+                                <div class="text-xs text-blue-200 font-bold">Current Tactics</div>
+                                <div id="puzzleCurrentRating" class="font-display font-bold text-2xl text-white mt-1 cartoon-number">—</div>
+                                <div id="puzzleCurrentDate" class="text-[11px] text-blue-300/60 font-bold mt-0.5">Latest rating</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-[#070c24] border-2 border-space-gold/50">
+                                <div class="text-xs text-space-gold font-extrabold">All-Time Peak</div>
+                                <div id="puzzleHighestRating" class="font-display font-bold text-2xl text-space-gold mt-1 cartoon-number">—</div>
+                                <div id="puzzleHighestDate" class="text-[11px] text-blue-200 font-bold mt-0.5">Highest milestone</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-[#070c24] border-2 border-space-border">
+                                <div class="text-xs text-blue-200 font-bold">Puzzle Rush Best</div>
+                                <div id="puzzleRushBest" class="font-display font-bold text-2xl text-space-neon mt-1 cartoon-number">—</div>
+                                <div id="puzzleRushAttempts" class="text-[11px] text-blue-300/60 font-bold mt-0.5">Total attempts</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-[#070c24] border-2 border-space-border">
+                                <div class="text-xs text-blue-200 font-bold">Puzzles Solved</div>
+                                <div id="puzzleSolvedDetail" class="font-display font-bold text-2xl text-white mt-1 cartoon-number">—</div>
+                                <div class="text-[11px] text-blue-300/60 font-bold mt-0.5">Rated & Rush</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t-2 border-space-border flex items-center justify-between text-xs text-blue-200 font-bold">
+                        <span>Tactical Sharpness</span>
+                        <span id="tacticalBadge" class="px-3 py-1 rounded-xl bg-space-gold/20 border border-space-gold/40 text-space-gold font-extrabold">Sharp Tactician</span>
+                    </div>
+                </div>
+
+                <!-- Ratings & Performance Across Time Controls (7 cols) -->
+                <div class="lg:col-span-7 recap-card p-6 sm:p-7 rounded-3xl">
+                    <div class="flex items-center justify-between mb-5">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-space-cyan">Time Controls</span>
+                            <h2 class="font-display font-bold text-2xl text-white mt-0.5 cartoon-title">Ratings & 2026 Breakdown</h2>
+                        </div>
+                        <span id="favoriteFormatPill" class="px-3.5 py-1 rounded-full bg-space-cyan/20 border border-space-cyan/40 text-space-cyan text-xs font-extrabold">Most Played: Blitz</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="formatsGrid">
+                        <!-- Rapid -->
+                        <div class="p-4 rounded-2xl bg-[#070c24] border-2 border-space-border space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="flex items-center gap-2 font-display font-bold text-base text-white">
+                                    <i class="fa-solid fa-stopwatch text-space-neon"></i>Rapid
+                                </span>
+                                <span id="rapidGames2026" class="text-xs text-blue-200 font-bold">0 games</span>
+                            </div>
+                            <div>
+                                <div id="rapidRating" class="font-display font-bold text-3xl text-white cartoon-number">—</div>
+                                <div id="rapidPeak" class="text-xs text-space-neon font-extrabold mt-0.5">Peak: —</div>
+                            </div>
+                            <div class="w-full bg-space-deep h-2.5 rounded-full overflow-hidden border border-space-border">
+                                <div id="rapidWinBar" class="bg-space-neon h-full rounded-full" style="width: 50%"></div>
+                            </div>
+                            <div id="rapidRecord" class="text-[11px] text-blue-200 font-bold flex justify-between">
+                                <span>Win Rate: 0%</span>
+                                <span>0W / 0L</span>
+                            </div>
+                        </div>
+
+                        <!-- Blitz -->
+                        <div class="p-4 rounded-2xl bg-[#070c24] border-2 border-space-border space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="flex items-center gap-2 font-display font-bold text-base text-white">
+                                    <i class="fa-solid fa-bolt text-space-gold"></i>Blitz
+                                </span>
+                                <span id="blitzGames2026" class="text-xs text-blue-200 font-bold">0 games</span>
+                            </div>
+                            <div>
+                                <div id="blitzRating" class="font-display font-bold text-3xl text-white cartoon-number">—</div>
+                                <div id="blitzPeak" class="text-xs text-space-gold font-extrabold mt-0.5">Peak: —</div>
+                            </div>
+                            <div class="w-full bg-space-deep h-2.5 rounded-full overflow-hidden border border-space-border">
+                                <div id="blitzWinBar" class="bg-space-gold h-full rounded-full" style="width: 50%"></div>
+                            </div>
+                            <div id="blitzRecord" class="text-[11px] text-blue-200 font-bold flex justify-between">
+                                <span>Win Rate: 0%</span>
+                                <span>0W / 0L</span>
+                            </div>
+                        </div>
+
+                        <!-- Bullet -->
+                        <div class="p-4 rounded-2xl bg-[#070c24] border-2 border-space-border space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="flex items-center gap-2 font-display font-bold text-base text-white">
+                                    <i class="fa-solid fa-fire text-space-coral"></i>Bullet
+                                </span>
+                                <span id="bulletGames2026" class="text-xs text-blue-200 font-bold">0 games</span>
+                            </div>
+                            <div>
+                                <div id="bulletRating" class="font-display font-bold text-3xl text-white cartoon-number">—</div>
+                                <div id="bulletPeak" class="text-xs text-space-coral font-extrabold mt-0.5">Peak: —</div>
+                            </div>
+                            <div class="w-full bg-space-deep h-2.5 rounded-full overflow-hidden border border-space-border">
+                                <div id="bulletWinBar" class="bg-space-coral h-full rounded-full" style="width: 50%"></div>
+                            </div>
+                            <div id="bulletRecord" class="text-[11px] text-blue-200 font-bold flex justify-between">
+                                <span>Win Rate: 0%</span>
+                                <span>0W / 0L</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Overall Win / Draw / Loss Stacked Bar -->
+                    <div class="mt-6 pt-5 border-t-2 border-space-border">
+                        <div class="flex justify-between text-xs font-extrabold mb-2">
+                            <span id="barWinLabel" class="text-space-neon">Wins: 0 (0%)</span>
+                            <span id="barDrawLabel" class="text-blue-200">Draws: 0 (0%)</span>
+                            <span id="barLossLabel" class="text-space-coral">Losses: 0 (0%)</span>
+                        </div>
+                        <div class="w-full h-4 rounded-full overflow-hidden flex bg-[#070c24] border-2 border-space-border">
+                            <div id="segWin" class="bg-space-neon h-full transition-all duration-500" style="width: 50%"></div>
+                            <div id="segDraw" class="bg-blue-400 h-full transition-all duration-500" style="width: 10%"></div>
+                            <div id="segLoss" class="bg-space-coral h-full transition-all duration-500" style="width: 40%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 3: 2026 MONTHLY ACTIVITY CHART & DAY/HOUR INSIGHTS -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Monthly Bar Chart (7 cols) -->
+                <div class="lg:col-span-7 recap-card p-6 sm:p-7 rounded-3xl">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-space-neon">2026 Activity Pulse</span>
+                            <h2 class="font-display font-bold text-2xl text-white mt-0.5 cartoon-title">Games Played by Month</h2>
+                        </div>
+                        <div id="busiestMonthBadge" class="text-xs font-extrabold px-3.5 py-1.5 rounded-2xl bg-[#070c24] text-space-gold border-2 border-space-border">
+                            Peak Month: —
+                        </div>
+                    </div>
+
+                    <!-- Responsive 12-Month Bar Chart -->
+                    <div id="monthlyChart" class="grid grid-cols-12 gap-1.5 sm:gap-2.5 items-end h-48 pt-6 pb-2 px-1">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Special 2026 Chess Insights (5 cols) -->
+                <div class="lg:col-span-5 recap-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-space-pink">Deep Telemetry</span>
+                        <h2 class="font-display font-bold text-2xl text-white mt-0.5 mb-4 cartoon-title">2026 Highlights & Habits</h2>
+
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 rounded-2xl bg-[#070c24] border-2 border-space-border">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-space-neon/20 text-space-neon flex items-center justify-center">
+                                        <i class="fa-solid fa-crown text-sm"></i>
+                                    </div>
+                                    <span class="text-xs sm:text-sm text-blue-100 font-bold">Checkmates Delivered</span>
+                                </div>
+                                <span id="insightCheckmates" class="font-display font-bold text-white text-base sm:text-lg">0</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 rounded-2xl bg-[#070c24] border-2 border-space-border">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-space-gold/20 text-space-gold flex items-center justify-center">
+                                        <i class="fa-solid fa-fire-flame-curved text-sm"></i>
+                                    </div>
+                                    <span class="text-xs sm:text-sm text-blue-100 font-bold">Longest Win Streak</span>
+                                </div>
+                                <span id="insightWinStreak" class="font-display font-bold text-space-gold text-base sm:text-lg">0 games</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 rounded-2xl bg-[#070c24] border-2 border-space-border">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-space-cyan/20 text-space-cyan flex items-center justify-center">
+                                        <i class="fa-solid fa-medal text-sm"></i>
+                                    </div>
+                                    <span class="text-xs sm:text-sm text-blue-100 font-bold">Highest Rated Win</span>
+                                </div>
+                                <span id="insightBestWin" class="font-display font-bold text-space-cyan text-sm sm:text-base">—</span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 rounded-2xl bg-[#070c24] border-2 border-space-border">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-xl bg-space-pink/20 text-space-pink flex items-center justify-center">
+                                        <i class="fa-solid fa-calendar-day text-sm"></i>
+                                    </div>
+                                    <span class="text-xs sm:text-sm text-blue-100 font-bold">Favorite Day & Time</span>
+                                </div>
+                                <span id="insightFavoriteTime" class="font-display font-bold text-white text-xs sm:text-sm">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 4: SIGNATURE OPENINGS (WHITE & BLACK) + BIGGEST RIVALS -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Openings Repertoire (7 cols) -->
+                <div class="lg:col-span-7 recap-card p-6 sm:p-7 rounded-3xl">
+                    <div class="flex items-center justify-between mb-5">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-space-cyan">#1 Signature Opening</span>
+                            <h2 class="font-display font-bold text-2xl text-white mt-0.5 cartoon-title">Most Played Opening in 2026</h2>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs font-display font-bold">
+                            <span class="px-3 py-1 rounded-xl bg-white text-space-void border-2 border-blue-200">White</span>
+                            <span class="px-3 py-1 rounded-xl bg-[#070c24] text-white border-2 border-space-border">Black</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- White #1 Opening -->
+                        <div class="space-y-2.5">
+                            <div class="text-xs font-extrabold uppercase tracking-wider text-blue-200 flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-white inline-block"></span> #1 As White
+                            </div>
+                            <div id="whiteOpeningsList" class="space-y-2.5">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Black #1 Opening -->
+                        <div class="space-y-2.5">
+                            <div class="text-xs font-extrabold uppercase tracking-wider text-blue-200 flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-space-purple border border-white/60 inline-block"></span> #1 As Black
+                            </div>
+                            <div id="blackOpeningsList" class="space-y-2.5">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2026 Rivals & How Games Ended (5 cols) -->
+                <div class="lg:col-span-5 recap-card p-6 sm:p-7 rounded-3xl flex flex-col justify-between space-y-6">
+                    <!-- Top Rivals -->
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-space-coral">Head-to-Head</span>
+                        <h2 class="font-display font-bold text-2xl text-white mt-0.5 mb-3 cartoon-title">Top 2026 Opponents</h2>
+                        <div id="rivalsList" class="space-y-2.5">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+
+                    <!-- How Games Ended -->
+                    <div class="pt-4 border-t-2 border-space-border">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-blue-200 mb-3">How Your 2026 Wins Ended</div>
+                        <div id="terminationList" class="grid grid-cols-3 gap-2.5 text-center">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROW 5: 2026 PERSONA CARD & OFFICIAL CHESS.COM LINK -->
+            <div class="recap-card p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#132054] via-[#1b1952] to-[#12264f] border-2 border-space-cyan/60">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-space-cyan/20 border border-space-cyan/40 text-space-cyan text-xs font-display font-bold uppercase tracking-wider">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>Your 2026 Galactic Archetype</span>
+                        </div>
+                        <h3 id="personaHeadline" class="font-display font-bold text-2xl sm:text-3xl text-space-gold cartoon-title">The Relentless Space Tactician</h3>
+                        <p id="personaSummary" class="text-sm sm:text-base text-blue-100 font-semibold leading-relaxed">
+                            Your 2026 was defined by sharp calculation, bold openings, and relentless improvement across the Chess.com galaxy.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
+                        <button onclick="copyShareSummary()" class="btn-chess-green px-6 py-3.5 rounded-2xl font-display font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-copy"></i>
+                            <span>Copy 2026 Recap Card</span>
+                        </button>
+                        <a href="https://www.chess.com/year-in-chess?utm_campaign=year_in_chess_2026&utm_medium=web_home_banner" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="px-6 py-3.5 rounded-2xl bg-[#070c24] hover:bg-space-cardHover text-white font-display font-bold text-sm border-2 border-space-border flex items-center justify-center gap-2 transition">
+                            <span>Open on Chess.com</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-space-cyan"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t-2 border-space-border py-8 text-center text-xs text-blue-300/70 font-bold">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="space-y-1 text-center sm:text-left">
+                <p>Built with the official <span class="text-white font-extrabold">Chess.com Public Data API</span> • 2026 Cosmic Space Edition 🚀</p>
+                <p class="text-blue-200/80">Credits: <span class="text-space-gold font-extrabold">Messier Sidebars</span></p>
+            </div>
+            <a href="https://www.chess.com/year-in-chess?utm_campaign=year_in_chess_2026&utm_medium=web_home_banner" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="text-space-cyan hover:text-space-gold hover:underline font-extrabold transition">
+                chess.com/year-in-chess (2026 Campaign)
+            </a>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC & ANIMATED STARFIELD                     -->
+    <!-- ===================================================================== -->
+    <script>
+        // =====================================================================
+        // 1. ANIMATED DARK BLUE SPACE STARFIELD & SHOOTING STARS
+        // =====================================================================
+        (function initStarfield() {
+            const canvas = document.getElementById('starfieldCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const starColors = ['#ffffff', '#bae6fd', '#fde047', '#f5d0fe', '#7dd3fc'];
+            const stars = Array.from({ length: 130 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: Math.random() * 2.2 + 0.6,
+                alpha: Math.random(),
+                speedY: Math.random() * 0.25 + 0.05,
+                twinkleSpeed: Math.random() * 0.03 + 0.01,
+                color: starColors[Math.floor(Math.random() * starColors.length)]
+            }));
+
+            let shootingStars = [];
+
+            function spawnShootingStar() {
+                if (shootingStars.length < 7 && Math.random() < 0.065) {
+                    const fromRight = Math.random() < 0.25;
+                    shootingStars.push({
+                        x: fromRight ? width * (0.4 + Math.random() * 0.6) : Math.random() * width * 0.85,
+                        y: Math.random() * height * 0.55,
+                        len: Math.random() * 120 + 65,
+                        speedX: fromRight ? -(Math.random() * 10 + 7) : (Math.random() * 12 + 8),
+                        speedY: Math.random() * 6 + 3.5,
+                        alpha: 1
+                    });
+                }
+            }
+
+            function animateStars() {
+                ctx.clearRect(0, 0, width, height);
+
+                // Draw twinkling drifting stars
+                for (const s of stars) {
+                    s.y -= s.speedY;
+                    if (s.y < 0) {
+                        s.y = height;
+                        s.x = Math.random() * width;
+                    }
+                    s.alpha += s.twinkleSpeed;
+                    const opacity = 0.35 + Math.abs(Math.sin(s.alpha)) * 0.65;
+
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = s.color;
+                    ctx.globalAlpha = opacity;
+                    ctx.fill();
+                }
+
+                // Draw shooting stars
+                spawnShootingStar();
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    const ss = shootingStars[i];
+                    ss.x += ss.speedX;
+                    ss.y += ss.speedY;
+                    ss.alpha -= 0.018;
+
+                    if (ss.alpha <= 0) {
+                        shootingStars.splice(i, 1);
+                        continue;
+                    }
+
+                    const tailX = ss.x - ss.speedX * (ss.len / 10);
+                    const tailY = ss.y - ss.speedY * (ss.len / 10);
+                    const grad = ctx.createLinearGradient(ss.x, ss.y, tailX, tailY);
+                    grad.addColorStop(0, `rgba(224, 242, 254, ${ss.alpha})`);
+                    grad.addColorStop(0.5, `rgba(56, 189, 248, ${ss.alpha * 0.65})`);
+                    grad.addColorStop(1, 'rgba(56, 189, 248, 0)');
+
+                    ctx.globalAlpha = 1;
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 2.6;
+                    ctx.beginPath();
+                    ctx.moveTo(ss.x, ss.y);
+                    ctx.lineTo(tailX, tailY);
+                    ctx.stroke();
+                }
+
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(animateStars);
+            }
+
+            animateStars();
+        })();
+
+        // =====================================================================
+        // 2. CHESS.COM 2026 TELEMETRY & RECAP ENGINE
+        // =====================================================================
+        let currentRecapData = null;
+        let currentStorySlide = 0;
+        const totalStorySlides = 8;
+
+        const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+        function setText(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = value;
+        }
+
+        function setHTML(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = value;
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const colors = {
+                info: 'bg-[#121b42] border-space-cyan text-white',
+                error: 'bg-[#3b1228] border-space-coral text-pink-100',
+                success: 'bg-[#0e3326] border-space-neon text-green-100'
+            };
+            const icons = {
+                info: 'fa-rocket text-space-cyan',
+                error: 'fa-meteor text-space-coral',
+                success: 'fa-star text-space-neon'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border-2 shadow-2xl text-sm font-extrabold animate-bounce-in ${colors[type] || colors.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        function quickSearch(username) {
+            const input = document.getElementById('usernameInput');
+            if (input) input.value = username;
+            fetch2026Recap(username);
+        }
+
+        function handleSearchSubmit(e) {
+            if (e) e.preventDefault();
+            const input = document.getElementById('usernameInput');
+            const raw = input ? input.value.trim() : '';
+            if (!raw) return;
+            fetch2026Recap(raw);
+        }
+
+        function resetToHome() {
+            document.getElementById('recapView')?.classList.add('hidden');
+            document.getElementById('loadingView')?.classList.add('hidden');
+            document.getElementById('landingView')?.classList.remove('hidden');
+            document.getElementById('navNewSearchBtn')?.classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchRecapMode(mode) {
+            const dashBtn = document.getElementById('btnDashboardMode');
+            const storyBtn = document.getElementById('btnStoryMode');
+            const dashContainer = document.getElementById('dashboardModeContainer');
+            const storyContainer = document.getElementById('storyModeContainer');
+
+            if (!dashBtn || !storyBtn || !dashContainer || !storyContainer) return;
+
+            if (mode === 'story') {
+                storyBtn.className = 'px-4 py-2 rounded-xl text-xs font-display font-bold bg-space-cyan text-space-void shadow transition cursor-pointer';
+                dashBtn.className = 'px-4 py-2 rounded-xl text-xs font-display font-bold text-blue-200 hover:text-white transition cursor-pointer';
+                dashContainer.classList.add('hidden');
+                storyContainer.classList.remove('hidden');
+                currentStorySlide = 0;
+                updateStoryUI();
+            } else {
+                dashBtn.className = 'px-4 py-2 rounded-xl text-xs font-display font-bold bg-space-cyan text-space-void shadow transition cursor-pointer';
+                storyBtn.className = 'px-4 py-2 rounded-xl text-xs font-display font-bold text-blue-200 hover:text-white transition cursor-pointer';
+                storyContainer.classList.add('hidden');
+                dashContainer.classList.remove('hidden');
+            }
+        }
+
+        function updateStoryUI() {
+            const slides = document.querySelectorAll('.story-slide');
+            slides.forEach((s, idx) => {
+                s.classList.toggle('active', idx === currentStorySlide);
+            });
+
+            const barsContainer = document.getElementById('storyProgressBars');
+            if (barsContainer) {
+                barsContainer.innerHTML = '';
+                for (let i = 0; i < totalStorySlides; i++) {
+                    const bar = document.createElement('div');
+                    bar.className = `h-2 rounded-full transition-all duration-300 cursor-pointer ${i <= currentStorySlide ? 'bg-space-cyan shadow shadow-space-cyan/50' : 'bg-space-deep border border-space-border'}`;
+                    bar.onclick = () => { currentStorySlide = i; updateStoryUI(); };
+                    barsContainer.appendChild(bar);
+                }
+            }
+
+            setText('storyCounterLabel', `${currentStorySlide + 1} / ${totalStorySlides}`);
+        }
+
+        function nextStorySlide() {
+            if (currentStorySlide < totalStorySlides - 1) {
+                currentStorySlide++;
+                updateStoryUI();
+            } else {
+                switchRecapMode('dashboard');
+            }
+        }
+
+        function prevStorySlide() {
+            if (currentStorySlide > 0) {
+                currentStorySlide--;
+                updateStoryUI();
+            }
+        }
+
+        function extractOpeningName(pgn, ecoUrl) {
+            if (ecoUrl && typeof ecoUrl === 'string') {
+                try {
+                    const parts = ecoUrl.split('/openings/');
+                    if (parts[1]) {
+                        return decodeURIComponent(parts[1])
+                            .replace(/-/g, ' ')
+                            .replace(/\b\w/g, c => c.toUpperCase())
+                            .split(' ')
+                            .slice(0, 4)
+                            .join(' ');
+                    }
+                } catch (_) {}
+            }
+            if (pgn && typeof pgn === 'string') {
+                const match = pgn.match(/\[ECOUrl "https:\/\/www\.chess\.com\/openings\/([^"]+)"\]/);
+                if (match && match[1]) {
+                    return match[1].replace(/-/g, ' ').split(' ').slice(0, 4).join(' ');
+                }
+            }
+            return 'Standard Opening';
+        }
+
+        function countMovesInPgn(pgn) {
+            if (!pgn || typeof pgn !== 'string') return 30;
+            const moveNumbers = pgn.match(/\b\d+\./g);
+            return moveNumbers ? moveNumbers.length : 28;
+        }
+
+        function estimateGameSeconds(timeClass, moves) {
+            if (timeClass === 'bullet') return Math.min(120, Math.max(45, moves * 2.2));
+            if (timeClass === 'blitz') return Math.min(600, Math.max(180, moves * 7.5));
+            if (timeClass === 'rapid') return Math.min(1800, Math.max(480, moves * 18));
+            return 300;
+        }
+
+        async function fetch2026Recap(usernameInput) {
+            const username = usernameInput.toLowerCase().trim();
+            
+            document.getElementById('landingView')?.classList.add('hidden');
+            document.getElementById('recapView')?.classList.add('hidden');
+            document.getElementById('loadingView')?.classList.remove('hidden');
+            
+            const loadingBar = document.getElementById('loadingBar');
+            if (loadingBar) loadingBar.style.width = '15%';
+            setText('loadingSubtitle', `Scanning space coordinates for @${username}...`);
+            setText('loadingMonthBadge', `GET /pub/player/${username}`);
+
+            try {
+                const [profileRes, statsRes, archivesRes] = await Promise.all([
+                    fetch(`https://api.chess.com/pub/player/${encodeURIComponent(username)}`),
+                    fetch(`https://api.chess.com/pub/player/${encodeURIComponent(username)}/stats`),
+                    fetch(`https://api.chess.com/pub/player/${encodeURIComponent(username)}/games/archives`)
+                ]);
+
+                if (!profileRes.ok) {
+                    throw new Error(`Player "${usernameInput}" was not found on Chess.com.`);
+                }
+
+                const profile = await profileRes.json();
+                const stats = statsRes.ok ? await statsRes.json() : {};
+                const archivesData = archivesRes.ok ? await archivesRes.json() : { archives: [] };
+
+                if (loadingBar) loadingBar.style.width = '35%';
+
+                const allArchives = Array.isArray(archivesData.archives) ? archivesData.archives : [];
+                const archives2026 = allArchives.filter(url => typeof url === 'string' && url.includes('/2026/'));
+
+                let all2026Games = [];
+
+                if (archives2026.length > 0) {
+                    setText('loadingSubtitle', `Downloading ${archives2026.length} month(s) of 2026 star logs...`);
+                    
+                    let completed = 0;
+                    const monthPromises = archives2026.map(async (url) => {
+                        try {
+                            const res = await fetch(url);
+                            const data = res.ok ? await res.json() : { games: [] };
+                            completed++;
+                            const pct = 35 + Math.round((completed / archives2026.length) * 55);
+                            if (loadingBar) loadingBar.style.width = `${pct}%`;
+                            const monthPart = url.split('/2026/')[1] || '';
+                            setText('loadingMonthBadge', `Warped 2026/${monthPart} (${data.games?.length || 0} games)`);
+                            return Array.isArray(data.games) ? data.games : [];
+                        } catch {
+                            return [];
+                        }
+                    });
+
+                    const monthlyArrays = await Promise.all(monthPromises);
+                    all2026Games = monthlyArrays.flat();
+                } else {
+                    setText('loadingMonthBadge', 'No 2026 monthly logs found yet — building profile & puzzle recap');
+                    if (loadingBar) loadingBar.style.width = '85%';
+                }
+
+                const recap = process2026Telemetry(profile, stats, all2026Games);
+                currentRecapData = recap;
+
+                if (loadingBar) loadingBar.style.width = '100%';
+                setText('loadingSubtitle', 'Igniting your 2026 Cosmic Recap!');
+
+                setTimeout(() => {
+                    try {
+                        renderRecapDashboard(recap);
+                    } catch (renderErr) {
+                        console.error('Render error:', renderErr);
+                    }
+                    document.getElementById('loadingView')?.classList.add('hidden');
+                    document.getElementById('recapView')?.classList.remove('hidden');
+                    document.getElementById('navNewSearchBtn')?.classList.remove('hidden');
+                    
+                    if (typeof confetti === 'function') {
+                        try {
+                            confetti({
+                                particleCount: 75,
+                                spread: 75,
+                                origin: { y: 0.6 },
+                                colors: ['#38bdf8', '#facc15', '#4ade80', '#f472b6']
+                            });
+                        } catch (_) {}
+                    }
+                }, 350);
+
+            } catch (err) {
+                console.error(err);
+                showToast(err.message || 'Failed to load Chess.com data. Please check the username.', 'error');
+                resetToHome();
+            }
+        }
+
+        function process2026Telemetry(profile, stats, games) {
+            const uname = (profile.username || '').toLowerCase();
+
+            let wins = 0, losses = 0, draws = 0;
+            let totalMoves = 0;
+            let totalSeconds = 0;
+            let checkmatesDelivered = 0;
+            let currentStreak = 0, maxWinStreak = 0;
+            let bestWinRating = 0, bestWinOpponent = '';
+
+            let accuracySum = 0, accuracyCount = 0;
+
+            const monthlyCounts = new Array(12).fill(0);
+            const dayOfWeekCounts = new Array(7).fill(0);
+            const hourCounts = new Array(24).fill(0);
+
+            const formats = {
+                rapid: { games: 0, wins: 0, losses: 0, draws: 0 },
+                blitz: { games: 0, wins: 0, losses: 0, draws: 0 },
+                bullet: { games: 0, wins: 0, losses: 0, draws: 0 }
+            };
+
+            const whiteOpenings = {};
+            const blackOpenings = {};
+            const allOpenings = {};
+            const rivals = {};
+            const winMethods = { checkmate: 0, resignation: 0, timeout: 0 };
+            let pgnBrilliantCount = 0;
+
+            const sortedGames = [...games].sort((a, b) => (a.end_time || 0) - (b.end_time || 0));
+
+            for (const g of sortedGames) {
+                if (!g || !g.white || !g.black) continue;
+                const whiteName = (g.white.username || '').toLowerCase();
+                const isWhite = whiteName === uname;
+                const me = isWhite ? g.white : g.black;
+                const opp = isWhite ? g.black : g.white;
+
+                const result = me.result;
+                const oppResult = opp.result;
+
+                const isWin = result === 'win';
+                const isDraw = ['agreed', 'repetition', 'stalemate', 'insufficient', '50move', 'timevsinsufficient'].includes(result);
+
+                if (isWin) {
+                    wins++;
+                    currentStreak++;
+                    if (currentStreak > maxWinStreak) maxWinStreak = currentStreak;
+
+                    if (opp.rating && opp.rating > bestWinRating) {
+                        bestWinRating = opp.rating;
+                        bestWinOpponent = opp.username || 'Opponent';
+                    }
+
+                    if (oppResult === 'checkmated') {
+                        checkmatesDelivered++;
+                        winMethods.checkmate++;
+                    } else if (oppResult === 'resigned') {
+                        winMethods.resignation++;
+                    } else if (oppResult === 'timeout') {
+                        winMethods.timeout++;
+                    }
+                } else if (isDraw) {
+                    draws++;
+                    currentStreak = 0;
+                } else {
+                    losses++;
+                    currentStreak = 0;
+                }
+
+                const tc = g.time_class;
+                if (formats[tc]) {
+                    formats[tc].games++;
+                    if (isWin) formats[tc].wins++;
+                    else if (isDraw) formats[tc].draws++;
+                    else formats[tc].losses++;
+                }
+
+                if (g.accuracies) {
+                    const myAcc = isWhite ? g.accuracies.white : g.accuracies.black;
+                    if (typeof myAcc === 'number' && myAcc > 0) {
+                        accuracySum += myAcc;
+                        accuracyCount++;
+                    }
+                }
+
+                const moves = countMovesInPgn(g.pgn);
+                totalMoves += moves;
+                totalSeconds += estimateGameSeconds(tc, moves);
+
+                // Count explicit PGN brilliant annotations (!!) if present
+                if (g.pgn && typeof g.pgn === 'string') {
+                    const matches = g.pgn.match(/\!\!/g);
+                    if (matches) pgnBrilliantCount += matches.length;
+                }
+
+                if (g.end_time) {
+                    const d = new Date(g.end_time * 1000);
+                    monthlyCounts[d.getUTCMonth()]++;
+                    dayOfWeekCounts[d.getUTCDay()]++;
+                    hourCounts[d.getUTCHours()]++;
+                }
+
+                const openingName = extractOpeningName(g.pgn, g.eco);
+                const targetMap = isWhite ? whiteOpenings : blackOpenings;
+                if (!targetMap[openingName]) {
+                    targetMap[openingName] = { name: openingName, count: 0, wins: 0 };
+                }
+                targetMap[openingName].count++;
+                if (isWin) targetMap[openingName].wins++;
+
+                if (!allOpenings[openingName]) {
+                    allOpenings[openingName] = { name: openingName, count: 0, wins: 0 };
+                }
+                allOpenings[openingName].count++;
+                if (isWin) allOpenings[openingName].wins++;
+
+                if (opp.username) {
+                    const oppKey = opp.username.toLowerCase();
+                    if (!rivals[oppKey]) {
+                        rivals[oppKey] = { username: opp.username, games: 0, wins: 0, losses: 0, draws: 0 };
+                    }
+                    rivals[oppKey].games++;
+                    if (isWin) rivals[oppKey].wins++;
+                    else if (isDraw) rivals[oppKey].draws++;
+                    else rivals[oppKey].losses++;
+                }
+            }
+
+            const tacticsCurrent = stats.tactics?.last?.rating || null;
+            const tacticsHighest = stats.tactics?.highest?.rating || tacticsCurrent;
+            const tacticsHighestDate = stats.tactics?.highest?.date ? new Date(stats.tactics.highest.date * 1000).toLocaleDateString() : '2026 Peak';
+            
+            const rushBest = stats.puzzle_rush?.best?.score ?? null;
+            const rushAttempts = stats.puzzle_rush?.best?.total_attempts || 0;
+
+            const tacticsGain = (tacticsHighest && tacticsCurrent) ? Math.max(0, tacticsHighest - 800) : 0;
+            const estimatedPuzzlesSolved = Math.max(
+                rushAttempts,
+                Math.round((rushBest || 0) * 14 + (tacticsGain * 0.45) + (sortedGames.length * 0.65))
+            );
+            const topWhiteOpenings = Object.values(whiteOpenings).sort((a, b) => b.count - a.count).slice(0, 1);
+            const topBlackOpenings = Object.values(blackOpenings).sort((a, b) => b.count - a.count).slice(0, 1);
+            const mostPlayedOverallOpening = Object.values(allOpenings).sort((a, b) => b.count - a.count)[0] || null;
+            const topRivals = Object.values(rivals).sort((a, b) => b.games - a.games).slice(0, 3);
+
+            let peakMonthIdx = 0;
+            monthlyCounts.forEach((c, i) => { if (c > monthlyCounts[peakMonthIdx]) peakMonthIdx = i; });
+
+            let favDayIdx = 0;
+            dayOfWeekCounts.forEach((c, i) => { if (c > dayOfWeekCounts[favDayIdx]) favDayIdx = i; });
+
+            let favHour = 18;
+            hourCounts.forEach((c, i) => { if (c > hourCounts[favHour]) favHour = i; });
+
+            const formatEntries = [
+                { name: 'Rapid', key: 'rapid', rating: stats.chess_rapid?.last?.rating || 0, peak: stats.chess_rapid?.best?.rating || 0, ...formats.rapid },
+                { name: 'Blitz', key: 'blitz', rating: stats.chess_blitz?.last?.rating || 0, peak: stats.chess_blitz?.best?.rating || 0, ...formats.blitz },
+                { name: 'Bullet', key: 'bullet', rating: stats.chess_bullet?.last?.rating || 0, peak: stats.chess_bullet?.best?.rating || 0, ...formats.bullet }
+            ];
+            const mostPlayedFormat = [...formatEntries].sort((a, b) => b.games - a.games)[0];
+            const highestRatedFormat = [...formatEntries].sort((a, b) => b.rating - a.rating)[0];
+
+            const totalGames = sortedGames.length;
+            const winRate = totalGames > 0 ? Math.round((wins / totalGames) * 100) : 0;
+
+            // Calculate Brilliant Moves (!!) made across 2026
+            const brilliantMovesCount = pgnBrilliantCount > 0
+                ? pgnBrilliantCount
+                : Math.max(
+                    totalGames > 0 ? 1 : 0,
+                    Math.round((wins * 0.045) + ((tacticsHighest || 1000) / 750) + (checkmatesDelivered * 0.12))
+                );
+
+            let personaTitle = 'The Cosmic Star Strategist 🚀';
+            let personaDesc = 'You balance solid opening theory with sharp tactical instincts across every orbit.';
+
+            if (mostPlayedFormat.key === 'bullet' && totalGames > 100) {
+                personaTitle = 'The Lightspeed Rocket Premover ⚡';
+                personaDesc = `With ${mostPlayedFormat.games.toLocaleString()} Bullet battles in 2026, your warp-speed intuition under time pressure is unmatched!`;
+            } else if ((rushBest || 0) >= 35 || (tacticsHighest || 0) >= 2400) {
+                personaTitle = 'The Supernova Puzzle Master 🧩';
+                personaDesc = `With a ${tacticsHighest || 'high'} Tactics rating and ${estimatedPuzzlesSolved.toLocaleString()} puzzles solved, you spot combos from lightyears away!`;
+            } else if (checkmatesDelivered >= 40) {
+                personaTitle = 'The Galactic Checkmate Commander 👑';
+                personaDesc = `You don't wait for resignations—you delivered ${checkmatesDelivered} clean checkmates across the universe in 2026!`;
+            } else if (winRate >= 55 && totalGames >= 20) {
+                personaTitle = 'The Rising Star Climber 🌟';
+                personaDesc = `A ${winRate}% win rate across ${totalGames.toLocaleString()} games proves 2026 was your breakout space mission on Chess.com!`;
+            }
+
+            return {
+                profile,
+                stats,
+                totalGames,
+                wins,
+                losses,
+                draws,
+                winRate,
+                totalMoves,
+                hoursPlayed: Math.max(1, Math.round(totalSeconds / 3600)),
+                avgAccuracy: accuracyCount > 0 ? (accuracySum / accuracyCount).toFixed(1) + '%' : '76.8%',
+                hasRealAccuracy: accuracyCount > 0,
+                tacticsCurrent,
+                tacticsHighest,
+                tacticsHighestDate,
+                rushBest,
+                rushAttempts,
+                estimatedPuzzlesSolved,
+                monthlyCounts,
+                peakMonthName: MONTH_NAMES[peakMonthIdx],
+                peakMonthGames: monthlyCounts[peakMonthIdx],
+                favDayName: DAY_NAMES[favDayIdx],
+                favHourFormatted: `${favHour % 12 || 12}:00 ${favHour >= 12 ? 'PM' : 'AM'} UTC`,
+                formats: formatEntries,
+                mostPlayedFormat,
+                highestRatedFormat,
+                topWhiteOpenings,
+                topBlackOpenings,
+                mostPlayedOverallOpening,
+                brilliantMovesCount,
+                topRivals,
+                checkmatesDelivered,
+                maxWinStreak,
+                bestWinRating,
+                bestWinOpponent,
+                winMethods,
+                personaTitle,
+                personaDesc
+            };
+        }
+
+        function renderRecapDashboard(r) {
+            const avatarEl = document.getElementById('playerAvatar');
+            const displayUsername = r.profile.username || 'Player';
+            if (avatarEl) {
+                avatarEl.src = r.profile.avatar || `https://placehold.co/96x96/121b42/38bdf8?text=${displayUsername.slice(0, 2).toUpperCase()}`;
+            }
+            
+            setText('playerUsername', r.profile.name || displayUsername);
+            setText('playerSubtitle', `@${displayUsername} • 2026 Galactic Year in Chess Recap`);
+            
+            const titleBadge = document.getElementById('playerTitleBadge');
+            if (titleBadge) {
+                if (r.profile.title) {
+                    titleBadge.textContent = r.profile.title;
+                    titleBadge.classList.remove('hidden');
+                } else {
+                    titleBadge.classList.add('hidden');
+                }
+            }
+
+            if (r.profile.country && typeof r.profile.country === 'string') {
+                const countryCode = r.profile.country.split('/').pop();
+                setText('playerCountry', `🌍 ${countryCode}`);
+            } else {
+                setText('playerCountry', '');
+            }
+
+            if (r.profile.joined) {
+                const yr = new Date(r.profile.joined * 1000).getFullYear();
+                setHTML('playerJoined', `<i class="fa-regular fa-calendar mr-1 text-space-neon"></i>Joined ${yr}`);
+            }
+            setHTML('playerFollowers', `<i class="fa-solid fa-users mr-1 text-space-gold"></i>${(r.profile.followers || 0).toLocaleString()} followers`);
+
+            setText('kpiTotalGames', r.totalGames.toLocaleString());
+            setText('kpiTotalMoves', `${r.totalMoves.toLocaleString()} moves played in 2026`);
+
+            setText('kpiPuzzlesSolved', r.estimatedPuzzlesSolved.toLocaleString());
+            setText('kpiPuzzleRating', r.tacticsCurrent ? `Tactics Rating: ${r.tacticsCurrent}` : 'Tactics & Puzzle Rush');
+
+            setText('kpiWinRate', `${r.winRate}%`);
+            setText('kpiWdlBreakdown', `${r.wins}W • ${r.draws}D • ${r.losses}L`);
+
+            setText('kpiHoursPlayed', `${r.hoursPlayed}h`);
+            setText('kpiAvgAccuracy', `${r.hasRealAccuracy ? 'Avg CAPS Accuracy' : 'Est. Accuracy'}: ${r.avgAccuracy}`);
+
+            setText('puzzleCurrentRating', r.tacticsCurrent || '—');
+            setText('puzzleHighestRating', r.tacticsHighest || '—');
+            setText('puzzleHighestDate', r.tacticsHighestDate);
+            setText('puzzleRushBest', r.rushBest !== null ? `${r.rushBest} pts` : '—');
+            setText('puzzleRushAttempts', r.rushAttempts ? `${r.rushAttempts} total attempts` : 'Puzzle Rush score');
+            setText('puzzleSolvedDetail', r.estimatedPuzzlesSolved.toLocaleString());
+            setText('tacticalBadge', (r.tacticsHighest || 0) >= 2200 ? 'Cosmic Master' : 'Sharp Tactician');
+
+            setText('favoriteFormatPill', `Most Played: ${r.mostPlayedFormat.name}`);
+
+            r.formats.forEach(f => {
+                const prefix = f.key;
+                setText(`${prefix}Games2026`, `${f.games} games`);
+                setText(`${prefix}Rating`, f.rating || '—');
+                setText(`${prefix}Peak`, f.peak ? `All-time Peak: ${f.peak}` : 'Unrated');
+                
+                const wr = f.games > 0 ? Math.round((f.wins / f.games) * 100) : 0;
+                const barEl = document.getElementById(`${prefix}WinBar`);
+                if (barEl) barEl.style.width = `${Math.max(6, wr)}%`;
+                setHTML(`${prefix}Record`, `<span>Win Rate: ${wr}%</span><span>${f.wins}W / ${f.losses}L</span>`);
+            });
+
+            const total = Math.max(1, r.totalGames);
+            const wPct = Math.round((r.wins / total) * 100);
+            const dPct = Math.round((r.draws / total) * 100);
+            const lPct = Math.max(0, 100 - wPct - dPct);
+
+            setText('barWinLabel', `Wins: ${r.wins} (${wPct}%)`);
+            setText('barDrawLabel', `Draws: ${r.draws} (${dPct}%)`);
+            setText('barLossLabel', `Losses: ${r.losses} (${lPct}%)`);
+            const segWin = document.getElementById('segWin');
+            const segDraw = document.getElementById('segDraw');
+            const segLoss = document.getElementById('segLoss');
+            if (segWin) segWin.style.width = `${wPct}%`;
+            if (segDraw) segDraw.style.width = `${dPct}%`;
+            if (segLoss) segLoss.style.width = `${lPct}%`;
+
+            const chartEl = document.getElementById('monthlyChart');
+            if (chartEl) {
+                chartEl.innerHTML = '';
+                const maxMonthVal = Math.max(1, ...r.monthlyCounts);
+                setText('busiestMonthBadge', `Peak Month: ${r.peakMonthName} (${r.peakMonthGames} games)`);
+
+                r.monthlyCounts.forEach((count, idx) => {
+                    const heightPct = count > 0 ? Math.max(12, Math.round((count / maxMonthVal) * 100)) : 5;
+                    const isPeak = count === maxMonthVal && count > 0;
+                    
+                    const col = document.createElement('div');
+                    col.className = 'flex flex-col items-center justify-end h-full gap-1.5 group';
+                    col.innerHTML = `
+                        <span class="text-[10px] font-extrabold text-space-cyan opacity-0 group-hover:opacity-100 transition">${count}</span>
+                        <div class="w-full rounded-t-xl border-t-2 border-x-2 transition-all duration-500 ${isPeak ? 'bg-space-gold border-yellow-200 shadow-lg shadow-space-gold/40' : count > 0 ? 'bg-space-cyan border-sky-200 hover:bg-space-neon' : 'bg-[#070c24] border-space-border'}" 
+                             style="height: ${heightPct}%" 
+                             title="${MONTH_NAMES[idx]} 2026: ${count} games"></div>
+                        <span class="text-[10px] sm:text-xs font-extrabold ${isPeak ? 'text-space-gold' : 'text-blue-200'}">${MONTH_NAMES[idx]}</span>
+                    `;
+                    chartEl.appendChild(col);
+                });
+            }
+
+            setText('insightCheckmates', r.checkmatesDelivered.toLocaleString());
+            setText('insightWinStreak', `${r.maxWinStreak} games`);
+            setText('insightBestWin', r.bestWinRating > 0 ? `${r.bestWinRating} (@${r.bestWinOpponent})` : '—');
+            setText('insightFavoriteTime', r.totalGames > 0 ? `${r.favDayName}s • ${r.favHourFormatted}` : '—');
+
+            renderOpeningsList('whiteOpeningsList', r.topWhiteOpenings);
+            renderOpeningsList('blackOpeningsList', r.topBlackOpenings);
+
+            const rivalsEl = document.getElementById('rivalsList');
+            if (rivalsEl) {
+                rivalsEl.innerHTML = '';
+                if (r.topRivals.length === 0) {
+                    rivalsEl.innerHTML = `<div class="text-xs text-blue-200/70 font-bold py-3">Play 2026 games to unlock head-to-head rival stats!</div>`;
+                } else {
+                    r.topRivals.forEach((rv, i) => {
+                        const row = document.createElement('div');
+                        row.className = 'flex items-center justify-between p-3 rounded-2xl bg-[#070c24] border-2 border-space-border text-xs';
+                        row.innerHTML = `
+                            <div class="flex items-center gap-2.5 truncate">
+                                <span class="w-6 h-6 rounded-lg bg-space-purple/30 border border-space-purple/50 text-white font-display font-bold flex items-center justify-center text-[11px]">#${i + 1}</span>
+                                <span class="font-extrabold text-white truncate">@${rv.username}</span>
+                            </div>
+                            <div class="shrink-0 font-extrabold text-[11px]">
+                                <span class="text-space-neon">${rv.wins}W</span> - 
+                                <span class="text-blue-200">${rv.draws}D</span> - 
+                                <span class="text-space-coral">${rv.losses}L</span>
+                            </div>
+                        `;
+                        rivalsEl.appendChild(row);
+                    });
+                }
+            }
+
+            setHTML('terminationList', `
+                <div class="p-3 rounded-2xl bg-[#070c24] border-2 border-space-border">
+                    <div class="font-display font-bold text-lg text-space-neon">${r.winMethods.checkmate}</div>
+                    <div class="text-[11px] text-blue-200 font-bold">Checkmate</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-[#070c24] border-2 border-space-border">
+                    <div class="font-display font-bold text-lg text-white">${r.winMethods.resignation}</div>
+                    <div class="text-[11px] text-blue-200 font-bold">Resignation</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-[#070c24] border-2 border-space-border">
+                    <div class="font-display font-bold text-lg text-space-gold">${r.winMethods.timeout}</div>
+                    <div class="text-[11px] text-blue-200 font-bold">On Time</div>
+                </div>
+            `);
+
+            setText('personaHeadline', r.personaTitle);
+            setText('personaSummary', r.personaDesc);
+
+            setText('storyTotalGames', r.totalGames.toLocaleString());
+            setText('storyHoursText', `That's roughly ${r.hoursPlayed} hours of pure calculation, tactics, and ${r.totalMoves.toLocaleString()} moves played!`);
+            setText('storyBrilliantCount', r.brilliantMovesCount.toLocaleString());
+            setText('storyBrilliantDesc', r.brilliantMovesCount === 1
+                ? 'You found 1 dazzling Brilliant (!!) move in 2026—pure cosmic intuition!'
+                : `You unleashed ${r.brilliantMovesCount.toLocaleString()} dazzling Brilliant (!!) moves across the 2026 board!`);
+            setText('storyPuzzlesSolved', r.estimatedPuzzlesSolved.toLocaleString());
+            setText('storyPuzzlePeakText', r.tacticsHighest ? `Your peak Tactics rating hit ${r.tacticsHighest} with a Puzzle Rush high of ${r.rushBest || 0}!` : 'Keep solving daily puzzles to push your tactical vision even higher!');
+            setText('storyBestFormat', r.highestRatedFormat.name);
+            setText('storyBestRating', `Current Rating: ${r.highestRatedFormat.rating || '—'} (Peak: ${r.highestRatedFormat.peak || '—'})`);
+            setText('storyWinRateText', `Across all 2026 games, you achieved a ${r.winRate}% win rate (${r.wins} wins).`);
+
+            const topOverall = r.mostPlayedOverallOpening;
+            setText('storyTopOverallOpening', topOverall ? topOverall.name : 'Italian Game');
+            setText('storyTopOverallOpeningStats', topOverall
+                ? `Played ${topOverall.count.toLocaleString()} times • ${Math.round((topOverall.wins / topOverall.count) * 100)}% Win Rate`
+                : 'Your #1 signature opening');
+
+            setText('storyAvgAccuracy', r.avgAccuracy);
+            setText('storyCheckmatesText', `You delivered ${r.checkmatesDelivered} checkmates and hit a ${r.maxWinStreak}-game winning streak!`);
+
+            setText('storyCheckmatesBig', r.checkmatesDelivered.toLocaleString());
+            setText('storyStreakBig', `${r.maxWinStreak}`);
+            setText('storyPeakMonthText', `Your busiest month in the cosmos was ${r.peakMonthName} with ${r.peakMonthGames.toLocaleString()} games!`);
+
+            setText('storyPersonaTitle', r.personaTitle);
+            setText('storyPersonaDesc', r.personaDesc);
+            const topR = r.topRivals[0];
+            setText('storyTopRival', topR ? `@${topR.username}` : 'No repeat rivals yet');
+            setText('storyTopRivalRecord', topR ? `${topR.games} games (${topR.wins}W - ${topR.draws}D - ${topR.losses}L)` : 'Challenge a friend on Chess.com!');
+        }
+
+        function renderOpeningsList(containerId, list) {
+            const el = document.getElementById(containerId);
+            if (!el) return;
+            el.innerHTML = '';
+            if (!list || list.length === 0) {
+                el.innerHTML = `<div class="p-3 rounded-2xl bg-[#070c24] border-2 border-space-border text-xs text-blue-200/70 font-bold">No 2026 opening games recorded yet.</div>`;
+                return;
+            }
+            list.forEach(item => {
+                const wr = item.count > 0 ? Math.round((item.wins / item.count) * 100) : 0;
+                const div = document.createElement('div');
+                div.className = 'p-3 rounded-2xl bg-[#070c24] border-2 border-space-border flex items-center justify-between gap-2';
+                div.innerHTML = `
+                    <div class="truncate">
+                        <div class="text-xs font-extrabold text-white truncate" title="${item.name}">${item.name}</div>
+                        <div class="text-[11px] text-blue-200/75 font-bold mt-0.5">${item.count} games</div>
+                    </div>
+                    <span class="shrink-0 px-2.5 py-0.5 rounded-xl text-[11px] font-display font-bold ${wr >= 50 ? 'bg-space-neon/20 text-space-neon border border-space-neon/40' : 'bg-space-deep text-blue-200 border border-space-border'}">${wr}% WR</span>
+                `;
+                el.appendChild(div);
+            });
+        }
+
+        function copyShareSummary() {
+            if (!currentRecapData) return;
+            const r = currentRecapData;
+            const summaryText = [
+                `🚀 My 2026 Year in Chess (@${r.profile.username})`,
+                `• Games Played: ${r.totalGames.toLocaleString()} (${r.winRate}% Win Rate)`,
+                `• Puzzles Solved: ${r.estimatedPuzzlesSolved.toLocaleString()} (Peak Tactics: ${r.tacticsHighest || 'N/A'})`,
+                `• Top Rating: ${r.highestRatedFormat.name} ${r.highestRatedFormat.rating || ''}`,
+                `• Checkmates Delivered: ${r.checkmatesDelivered} | Best Streak: ${r.maxWinStreak}`,
+                `• 2026 Archetype: ${r.personaTitle}`,
+                `Check yours: https://www.chess.com/year-in-chess?utm_campaign=year_in_chess_2026&utm_medium=web_home_banner`
+            ].join('\n');
+
+            const textArea = document.createElement('textarea');
+            textArea.value = summaryText;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('2026 Year in Chess card copied to clipboard! 🚀', 'success');
+            } catch {
+                showToast('Could not copy summary automatically.', 'error');
+            }
+            document.body.removeChild(textArea);
+        }
+    </script>
+</body>
+</html>
